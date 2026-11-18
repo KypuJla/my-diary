@@ -1,8 +1,9 @@
 const noteInput = document.getElementById('note-input');
 const addBtn = document.getElementById('add-btn');
 const notesList = document.getElementById('notes-list');
+const searchInput = document.getElementById('search-input'); // НОВОЕ: поле поиска
 
-// Загружаем заметки и конвертируем старый формат (просто строки) в новый (объекты)
+// Загружаем заметки и конвертируем старый формат
 let notes = JSON.parse(localStorage.getItem('notes')) || [];
 notes = notes.map(n => typeof n === 'string' ? { text: n, important: false } : n);
 
@@ -13,9 +14,16 @@ function saveNotes() {
         alert("Ошибка сохранения: хранилище переполнено или недоступно.");
     }
 }
+
+// НОВАЯ ФУНКЦИЯ С ПОИСКОМ
 function renderNotes() {
     notesList.innerHTML = '';
+    const searchText = searchInput.value.toLowerCase(); // Получаем текст поиска
+
     notes.forEach((note, index) => {
+        // Фильтр: если текст в поиске не совпадает, пропускаем заметку
+        if (searchText && !note.text.toLowerCase().includes(searchText)) return;
+
         const li = document.createElement('li');
         
         // Звёздочка
@@ -52,13 +60,11 @@ function renderNotes() {
 addBtn.addEventListener('click', () => {
     const text = noteInput.value.trim();
     
-    // Проверка 1: пустой ввод
     if (!text) {
         alert("Ошибка: Заметка не может быть пустой!");
         return;
     }
 
-    // Проверка 2: слишком длинный текст
     if (text.length > 500) {
         alert("Ошибка: Заметка слишком длинная (максимум 500 символов).");
         return;
@@ -75,5 +81,8 @@ noteInput.addEventListener('keypress', (e) => {
         addBtn.click();
     }
 });
+
+// НОВОЕ: Слушатель для поля поиска (чтобы список обновлялся при вводе)
+searchInput.addEventListener('input', renderNotes);
 
 renderNotes();
