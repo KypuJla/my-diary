@@ -16,3 +16,8 @@ test('Ошибочный случай: текст больше 500 символ�
     const text = 'a'.repeat(501);
     assert.strictEqual(validateNoteLength(text), false);
 });
+
+test('Дефект: текст с пробелами по краям длиннее 500 символов', () => {
+    const text = ' ' + 'a'.repeat(501) + ' ';
+    assert.strictEqual(validateNoteLength(text), false); 
+});
