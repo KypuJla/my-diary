@@ -7,4 +7,3 @@ function validateNoteLength(text) {
 }
 
 module.exports = { validateNoteLength };
-// Учебный комментарий для revert
