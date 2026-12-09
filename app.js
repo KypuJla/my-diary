@@ -84,7 +84,7 @@ noteInput.addEventListener('keypress', (e) => {
 
 // НОВОЕ: Слушатель для поля поиска (чтобы список обновлялся при вводе)
 searchInput.addEventListener('input', renderNotes);
-
+ 
 renderNotes();
 function createButton(text, onClick) {
     const btn = document.createElement('button');
