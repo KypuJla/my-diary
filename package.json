@@ -1,0 +1,11 @@
+{
+  "name": "my-diary",
+  "version": "1.0.0",
+  "description": "Simple diary app",
+  "main": "app.js",
+  "scripts": {
+    "test": "node --test logic.test.js"
+  },
+  "author": "",
+  "license": "ISC"
+}
