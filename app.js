@@ -91,4 +91,19 @@ function createButton(text, onClick) {
     btn.textContent = text;
     btn.onclick = onClick;
     return btn;
+    function renderNotes() {
+    notesList.innerHTML = '';
+    
+    if (notes.length === 0) {
+        const emptyMsg = document.createElement('li');
+        emptyMsg.textContent = "Пока нет заметок. Добавьте первую!";
+        emptyMsg.style.color = "#888";
+        emptyMsg.style.fontStyle = "italic";
+        notesList.appendChild(emptyMsg);
+        return;
+    }
+    
+    const searchText = searchInput.value.toLowerCase();
+    
+}
 }
